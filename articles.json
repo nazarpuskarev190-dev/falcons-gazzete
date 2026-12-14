@@ -1,5 +1,30 @@
 [
  {
+  "id": "frozen-staehr-rumors",
+  "date": "2026-12-13",
+  "tags": [
+   "Falcons",
+   "Трансферы",
+   "Слухи",
+   "NiKo",
+   "m0NESY",
+   "TeSeS"
+  ],
+  "title": "Слух: к Falcons могут присоединиться frozen и Staehr",
+  "dek": "Инсайдеры называют возможных новичков состава после ухода karrigan и kyousuke. Официальных подтверждений пока нет.",
+  "body": [
+   "По информации скаута Alexey «OverDrive» Biryukov, опубликованной в Telegram, рифлер FaZe Clan David «frozen» Cernansky может стать пятым игроком Falcons. Это пока слух: клуб новости не комментировал.",
+   "Ранее сообщалось, что организация также ведёт переговоры с рифлером Astralis Victor «Staehr» Staehr. Если оба перехода состоятся, состав Falcons будет выглядеть так: frozen, Staehr, NiKo (капитан), m0NESY и TeSeS.",
+   "Напомним, что karrigan и kyousuke были переведены на скамейку 9 декабря. Окончательный состав на 2027 год Falcons пока не объявили."
+  ],
+  "src": [
+   [
+    "Escorenews",
+    "https://escorenews.com/en/csgo/news/83423-overdrive-frozen-might-become-team-falcons-fifth-player"
+   ]
+  ]
+ },
+ {
   "id": "bench-karrigan-kyousuke",
   "date": "2026-12-09",
   "tags": [
@@ -28,31 +53,6 @@
    [
     "Fragster",
     "https://www.fragster.com/falcons-bench-karrigan-kyousuke-cs2-roster-2027/"
-   ]
-  ]
- },
- {
-  "id": "frozen-staehr-rumors",
-  "date": "2026-12-13",
-  "tags": [
-   "Falcons",
-   "Трансферы",
-   "Слухи",
-   "NiKo",
-   "m0NESY",
-   "TeSeS"
-  ],
-  "title": "Слух: к Falcons могут присоединиться frozen и Staehr",
-  "dek": "Инсайдеры называют возможных новичков состава после ухода karrigan и kyousuke. Официальных подтверждений пока нет.",
-  "body": [
-   "По информации скаута Alexey «OverDrive» Biryukov, опубликованной в Telegram, рифлер FaZe Clan David «frozen» Cernansky может стать пятым игроком Falcons. Это пока слух: клуб новости не комментировал.",
-   "Ранее сообщалось, что организация также ведёт переговоры с рифлером Astralis Victor «Staehr» Staehr. Если оба перехода состоятся, состав Falcons будет выглядеть так: frozen, Staehr, NiKo (капитан), m0NESY и TeSeS.",
-   "Напомним, что karrigan и kyousuke были переведены на скамейку 9 декабря. Окончательный состав на 2027 год Falcons пока не объявили."
-  ],
-  "src": [
-   [
-    "Escorenews",
-    "https://escorenews.com/en/csgo/news/83423-overdrive-frozen-might-become-team-falcons-fifth-player"
    ]
   ]
  },

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Falcons Gazette — новости Team Falcons по CS2</title>
+<meta name="claude:search" content="Газета Falcons Gazette: новости киберспортивной команды Team Falcons по CS2 в стиле печатной газеты. Статьи о NiKo, m0NESY, kyousuke, karrigan, TeSeS, мейджорах и турнирах BLAST, IEM, PGL. Можно фильтровать по тегам и читать статьи целиком. Похоже на спортивную газету или HLTV в виде вёрстки.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=PT+Serif:wght@400;700&display=swap">
+<style>
+:root{--bg:#f3eee2;--ink:#1a1814;--mute:#6b6457;--rule:#1a1814;--acc:#8a1c1c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17150f;--ink:#ece6d6;--mute:#a49b86;--rule:#ece6d6;--acc:#e0705f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17150f;--ink:#ece6d6;--mute:#a49b86;--rule:#ece6d6;--acc:#e0705f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PT Serif",Georgia,"Times New Roman",serif;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding:14px 16px 40px}
+.top{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);border-bottom:1px solid var(--rule);padding-bottom:6px;text-transform:uppercase;letter-spacing:.08em;gap:8px;flex-wrap:wrap}
+.mast{text-align:center;padding:14px 0 8px;border-bottom:4px double var(--rule)}
+.mast a{color:inherit;text-decoration:none}
+.mast h1{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:clamp(34px,9vw,84px);line-height:1;margin:0;letter-spacing:-.01em}
+.mast p{margin:6px 0 0;font-style:italic;color:var(--mute);font-size:14px}
+nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:10px 0;border-bottom:1px solid var(--rule);margin-bottom:18px}
+nav button{font:inherit;font-size:13px;background:none;color:var(--ink);border:1px solid var(--rule);padding:3px 11px;cursor:pointer;text-transform:uppercase;letter-spacing:.05em}
+nav button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.kick{color:var(--acc);font-size:12px;text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.15;margin:4px 0 8px}
+.card h2,.card h3{cursor:pointer}
+.card h2:hover,.card h3:hover{text-decoration:underline}
+.lead{border-bottom:1px solid var(--rule);padding-bottom:18px;margin-bottom:18px}
+.lead h2{font-size:clamp(26px,5.5vw,46px);font-weight:900}
+.lead .dek{font-size:18px}
+.grid{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:760px){.grid{grid-template-columns:repeat(2,1fr);column-gap:0}.grid .card{padding:0 20px}.grid .card:nth-child(odd){padding-left:0;border-right:1px solid var(--rule)}.grid .card:nth-child(even){padding-right:0}}
+.card{padding:0 0 18px;margin-bottom:18px;border-bottom:1px solid var(--mute)}
+.card h3{font-size:24px;font-weight:700}
+.dek{color:var(--ink);margin:0 0 8px}
+.meta{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.more{font:inherit;font-size:13px;background:none;border:0;border-bottom:1px solid var(--acc);color:var(--acc);padding:0;cursor:pointer;margin-top:6px}
+.art{max-width:760px;margin:0 auto}
+.art h2{font-size:clamp(28px,6vw,48px);font-weight:900}
+.art .dek{font-size:19px;font-style:italic;color:var(--mute);border-bottom:1px solid var(--rule);padding-bottom:12px}
+.art .body p{margin:0 0 14px;text-align:justify;hyphens:auto}
+.art .body p:first-child::first-letter{font-family:"Playfair Display",Georgia,serif;font-weight:900;float:left;font-size:3.6em;line-height:.85;padding:4px 8px 0 0}
+.back{font:inherit;background:none;border:0;color:var(--acc);cursor:pointer;padding:0;margin-bottom:12px;font-size:14px}
+.src{margin-top:26px;padding-top:8px;border-top:1px solid var(--mute);font-size:10px;color:var(--mute);line-height:1.4}
+.src a{color:var(--mute)}
+.empty{text-align:center;color:var(--mute);padding:30px 0}
+footer{margin-top:30px;border-top:4px double var(--rule);padding-top:10px;font-size:11px;color:var(--mute);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span id="date"></span><span>Выпуск №1 · Counter-Strike 2</span><span>Бесплатно</span></div>
+<header class="mast"><a href="#"><h1>Falcons Gazette</h1></a><p>Всё о Team Falcons в CS2 — на одной полосе</p></header>
+<nav id="tags" aria-label="Теги"></nav>
+<main id="view"></main>
+<footer>Тексты — собственное изложение редакции на основе открытых публикаций; источник указан в конце каждой статьи.</footer>
+</div>
+<script>
+var A=[{"id": "frozen-staehr-rumors", "date": "2026-12-13", "tags": ["Falcons", "Трансферы", "Слухи", "NiKo", "m0NESY", "TeSeS"], "title": "Слух: к Falcons могут присоединиться frozen и Staehr", "dek": "Инсайдеры называют возможных новичков состава после ухода karrigan и kyousuke. Официальных подтверждений пока нет.", "body": ["По информации скаута Alexey «OverDrive» Biryukov, опубликованной в Telegram, рифлер FaZe Clan David «frozen» Cernansky может стать пятым игроком Falcons. Это пока слух: клуб новости не комментировал.", "Ранее сообщалось, что организация также ведёт переговоры с рифлером Astralis Victor «Staehr» Staehr. Если оба перехода состоятся, состав Falcons будет выглядеть так: frozen, Staehr, NiKo (капитан), m0NESY и TeSeS.", "Напомним, что karrigan и kyousuke были переведены на скамейку 9 декабря. Окончательный состав на 2027 год Falcons пока не объявили."], "src": [["Escorenews", "https://escorenews.com/en/csgo/news/83423-overdrive-frozen-might-become-team-falcons-fifth-player"]]}, {"id": "bench-karrigan-kyousuke", "date": "2026-12-09", "tags": ["Falcons", "Трансферы", "karrigan", "kyousuke", "NiKo"], "title": "Falcons отправили на скамейку karrigan и kyousuke — NiKo станет капитаном", "dek": "После раннего вылета с Мейджора в Сингапуре клуб перестраивает состав на 2027 год.", "body": ["Team Falcons объявили об изменениях в составе по CS2: Finn «karrigan» Andersen и Maxim «kyousuke» Lukin переведены на скамейку запасных и выставлены на трансфер. Клуб заявил, что изучает варианты на 2027 год, и поблагодарил обоих игроков.", "Karrigan пришёл из FaZe Clan в апреле 2026 года и привёл команду к первому мейджорскому титулу организации — победе на IEM Cologne Major. Его уход ожидался: слухи появлялись ещё до Сингапура. А вот уход kyousuke многие назвали неожиданным, хотя о нём начали говорить за несколько дней до официального заявления.", "Роль игрового лидера, как сообщается, переходит к NiKo; позже это подтвердил и тренер Danny «zonic» Sørensen. В активном составе остаются три игрока — NiKo, m0NESY и TeSeS, — так что до сезона-2027 клубу нужно найти ещё двоих. Ближайший большой турнир, к которому готовятся Falcons, — PGL Bucharest в январе."], "src": [["EsportNow", "https://esportnow.gg/cs2/news/team-falcons-cs2-benches-karrigan-and-kyousuke"], ["The Loadout", "https://theloadout.com/falcons-bench-karrigan-and-kyousuke-after-major-exit"], ["Fragster", "https://www.fragster.com/falcons-bench-karrigan-kyousuke-cs2-roster-2027/"]]}, {"id": "aurora-out", "date": "2026-12-05", "tags": ["Falcons", "Мейджор", "NiKo", "m0NESY", "kyousuke", "karrigan", "TeSeS"], "title": "Aurora выбила чемпионов: Falcons досрочно покидают Мейджор в Сингапуре", "dek": "Действующие чемпионы мира не добрались до плей-офф PGL Major Singapore 2026, завершив третью стадию с балансом 1–3.", "body": ["Team Falcons не смогли защитить титул чемпионов Мейджора. 5 декабря в четвёртом туре третьей стадии PGL Major Singapore 2026 они уступили Aurora со счётом 1–2 в матче, где проигравший сразу вылетал из турнира.", "Обе команды подошли к встрече с балансом 1–2. Для Falcons это стало третьим поражением подряд: после победы в стартовом матче над 100 Thieves команда проиграла несколько серий, среди которых было и 0–2 от Ninjas in Pyjamas накануне. Итоговый результат — 1–3 и $20 000 призовых.", "Против Falcons вышли Jimpphat, kyxsan, Wicadia, woxic и XANTARES. В составе Falcons играли karrigan, kyousuke, m0NESY, NiKo и TeSeS. Серия ушла к Aurora на третьей карте.", "Вылет Falcons означает, что у Мейджора в Сингапуре появится новый чемпион: прошлый победитель не сможет повторить успех. Плей-офф турнира прошёл на Singapore Indoor Stadium с 10 по 13 декабря."], "src": [["Pley", "https://pley.gg/?p=71642"], ["Strafe", "https://www.strafe.com/news/read/reigning-champions-team-falcons-crash-out-of-singapore-major-in-stage-3/"]]}, {"id": "stage3-opener", "date": "2026-12-02", "tags": ["Falcons", "Мейджор", "kyousuke", "m0NESY"], "title": "Falcons стартовали в Сингапуре с победы над 100 Thieves — выручил kyousuke на Nuke", "dek": "Защита мейджорского титула началась с трудной победы 2–1 в первом раунде третьей стадии.", "body": ["Team Falcons открыли выступление на PGL Major Singapore 2026 победой над 100 Thieves со счётом 2–1. Встреча состоялась 2 декабря в первом раунде третьей стадии, где все матчи играются до двух побед.", "Серия сложилась так: Cache остался за Falcons со счётом 13–4, на Mirage победили соперники — 13–11, а решающая Nuke закончилась уверенным 13–6 в пользу Falcons. Главным героем решающей карты называют kyousuke.", "Третья стадия — швейцарский формат на 16 команд: три победы дают путёвку в плей-офф, три поражения означают вылет. Ещё одним ярким моментом турнира стал хайлайт m0NESY: в матче второго тура против 1win Team он убрал Ax1Le ноускопом через стену."], "src": [["Pley", "https://pley.gg/?p=70312"], ["Gambling.com", "https://www.gambling.com/news/esports/falcons-beat-100-thieves-at-singapore-major"], ["Championat", "https://www.championat.com/cybersport/news-6724490-m0nesy-snyal-ax1le-bezumnym-nouskopom-cherez-stenu-na-pgl-major-singapore-2026.html"]]}, {"id": "rivals-hk", "date": "2026-11-14", "tags": ["Falcons", "BLAST"], "title": "BLAST Rivals в Гонконге: камбэк против G2 и поражение от FURIA в полуфинале", "dek": "Falcons прервали серию из пяти побед над бразильцами в очных встречах — и не попали в гранд-финал.", "body": ["На BLAST Rivals Hong Kong 2026, прошедшем с 11 по 15 ноября, Team Falcons пробились в плей-офф в последний игровой день группового этапа. В четвертьфинале они отыгрались у G2: проиграв первую карту, взяли две следующие и выиграли серию 2–1.", "В полуфинале 14 ноября Falcons встретились с FURIA и уступили 0–2: Ancient закончился 14–16, на Dust2 было 5–13. До этого Falcons выигрывали у бразильцев пять серий подряд — с февраля. Последняя победа FURIA в этом противостоянии датировалась финалом того же турнира годом ранее.", "Титул достался FURIA: в гранд-финале они разгромили Team Spirit со счётом 3–0 и защитили чемпионство. MVP турнира признали KSCERATO. Общий призовой фонд составлял $1 млн, победитель получил $250 000."], "src": [["Pley", "https://pley.gg/?p=66661"], ["Yam News", "https://n.yam.com/Article/20261114181162"], ["ExitLag", "https://www.exitlag.com/blog/furia-wins-blast-rivals-2026/"]]}, {"id": "cologne-champions", "date": "2026-06-21", "tags": ["Falcons", "Мейджор", "NiKo"], "title": "Falcons — чемпионы IEM Cologne Major 2026, NiKo наконец-то стал чемпионом мира", "dek": "В гранд-финале в Германии команда без шансов обыграла FURIA 3–0.", "body": ["Team Falcons выиграли IEM Cologne Major 2026. Турнир прошёл со 2 по 21 июня в Германии: 32 лучшие команды мира боролись за призовой фонд в $1,25 млн.", "В гранд-финале Falcons разгромили FURIA 3–0. Для NiKo, многолетней звезды Counter-Strike, это стал первый титул чемпиона мира — многие фанаты и СМИ говорили о конце «проклятия», которое тянулось за игроком годами.", "Эта победа сделала Falcons действующими чемпионами Мейджора, и в Сингапур команда ехала защищать титул."], "src": [["3DNews", "https://3dnews.ru/1143889/falcons-viigrala-iem-cologne-major-2026-po-cs2-niko-nakonets-stal-chempionom-mira"], ["Gamereactor", "https://www.gamereactor.eu/iem-cologne-2026-team-falcons-defeats-furia-in-a-convincing-fashion-to-claim-the-trophy-1737953/"]]}, {"id": "viewership-record", "date": "2026-06-20", "tags": ["Falcons", "Мейджор", "Рекорды"], "title": "Полуфинал Falcons — Spirit побил рекорд просмотров в истории CS2", "dek": "Матч в Кёльне собрал около 2,2 млн зрителей на пике, а турнир стал самым популярным в истории игры.", "body": ["Полуфинал IEM Cologne Major 2026 между Falcons и Spirit установил рекорд по пиковому онлайну среди матчей CS2 — около 2,2 млн зрителей одновременно.", "Весь турнир стал самым популярным в истории CS2 и по пиковому онлайну, и по суммарному времени просмотра: более 90 миллионов часов. Предыдущий пиковый рекорд принадлежал PGL Major Copenhagen 2024 с показателем около 1,85 млн.", "Абсолютный рекорд всего Counter-Strike остаётся за 2021 годом: гранд-финал PGL Major Stockholm между NAVI и G2 собрал около 2,75 млн зрителей. Тем не менее два самых популярных матча в истории CS2 теперь — кёльнские."], "src": [["Спорт-Экспресс", "https://www.sport-express.ru/cybersport/esports/news/polufinal-falcons-spirit-na-iem-cologne-major-2026-stal-samym-populyarnym-matchem-v-istorii-cs2-2-2-milliona-zriteley-2432917/"]]}];;
+var M=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+function fd(s){var d=s.split("-");return +d[2]+" "+M[+d[1]-1]+" "+d[0]}
+var cur="Все",view=document.getElementById("view"),nav=document.getElementById("tags");
+document.getElementById("date").textContent="14 декабря 2026";
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function tagsBar(){var t=["Все"];A.forEach(function(a){a.tags.forEach(function(x){if(t.indexOf(x)<0)t.push(x)})});
+nav.innerHTML=t.map(function(x){return '<button aria-pressed="'+(x===cur)+'" data-t="'+esc(x)+'">'+esc(x)+'</button>'}).join("")}
+nav.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;cur=b.dataset.t;location.hash="";list()});
+function card(a,big){var h=big?"h2":"h3";return '<article class="card'+(big?" lead":"")+'"><div class="kick">'+esc(a.tags[1]||a.tags[0])+'</div><'+h+' data-id="'+a.id+'">'+esc(a.title)+'</'+h+'><p class="dek">'+esc(a.dek)+'</p><div class="meta">'+fd(a.date)+' · '+a.tags.slice(0,4).map(esc).join(", ")+'</div><button class="more" data-id="'+a.id+'">Читать полностью →</button></article>'}
+function list(){tagsBar();var s=A.filter(function(a){return cur==="Все"||a.tags.indexOf(cur)>=0}).sort(function(x,y){return y.date<x.date?-1:1});
+if(!s.length){view.innerHTML='<p class="empty">По этому тегу пока ничего нет.</p>';return}
+view.innerHTML=card(s[0],true)+'<div class="grid">'+s.slice(1).map(function(a){return card(a)}).join("")+'</div>';window.scrollTo(0,0)}
+function open(id){var a=A.filter(function(x){return x.id===id})[0];if(!a){list();return}
+nav.innerHTML="";
+view.innerHTML='<div class="art"><button class="back" id="back">← Все новости</button><div class="kick">'+esc(a.tags.join(" · "))+'</div><h2>'+esc(a.title)+'</h2><p class="dek">'+esc(a.dek)+'</p><div class="meta">'+fd(a.date)+'</div><div class="body" style="margin-top:14px">'+a.body.map(function(p){return '<p>'+esc(p)+'</p>'}).join("")+'</div><div class="src">Источник: '+a.src.map(function(s){return '<a href="'+esc(s[1])+'" target="_blank" rel="noopener noreferrer">'+esc(s[0])+'</a>'}).join(", ")+'</div></div>';
+document.getElementById("back").onclick=function(){location.hash="";route()};window.scrollTo(0,0)}
+view.addEventListener("click",function(e){var t=e.target.closest("[data-id]");if(t)location.hash=t.dataset.id});
+function route(){var h=location.hash.slice(1);if(h)open(h);else list()}
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
